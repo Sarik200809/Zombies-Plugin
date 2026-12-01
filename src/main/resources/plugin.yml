@@ -1,6 +1,6 @@
 name: Zombies
 main: io.lama06.zombies.ZombiesPlugin
-api-version: 1.20
+api-version: '26.3'
 version: ${project.version}
 author: Lama06
 website: https://github.com/Lama06/Zombies-Plugin/
