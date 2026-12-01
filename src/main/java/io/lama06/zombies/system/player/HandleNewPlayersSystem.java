@@ -16,6 +16,9 @@ public final class HandleNewPlayersSystem implements Listener {
         final Player bukkit = player.getBukkit();
         final Integer playerGameId = player.get(ZombiesPlayer.GAME_ID);
         final ZombiesWorld world = player.getWorld();
+        if (world.getConfig() == null) {
+            return;
+        }
         if (!world.isGameRunning()) {
             bukkit.setGameMode(GameMode.ADVENTURE);
             bukkit.teleport(world.getBukkit().getSpawnLocation());

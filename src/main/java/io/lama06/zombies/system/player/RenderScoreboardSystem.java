@@ -134,6 +134,23 @@ public final class RenderScoreboardSystem implements Listener {
 
     @EventHandler
     private void onPlayerJoins(final PlayerJoinEvent event) {
+        final ZombiesPlayer player = new ZombiesPlayer(event.getPlayer());
+        if (player.getWorld().getConfig() == null) {
+            return;
+        }
+        updateScoreboard(player);
+    }
+
+    @EventHandler
+    private void onWorldChange(final org.bukkit.event.player.PlayerChangedWorldEvent event) {
+        final ZombiesWorld toWorld = new ZombiesWorld(event.getPlayer().getWorld());
+        if (toWorld.getConfig() == null) {
+            final ZombiesWorld fromWorld = new ZombiesWorld(event.getFrom());
+            if (fromWorld.getConfig() != null) {
+                event.getPlayer().setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
+            }
+            return;
+        }
         updateScoreboard(new ZombiesPlayer(event.getPlayer()));
     }
 
